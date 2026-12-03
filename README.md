@@ -753,5 +753,5 @@ Send me bbe_outputs.tar.gz (or paste the CSV/TXT/JSON contents).
 
 ## 11. Data licences, citation and contact
 
-- Cross-chain data: Zenodo record 15354599 (Creative Commons Attribution). Cite the dataset paper: Yan et al., "An Empirical Study on Cross-chain Transactions: Costs, Inconsistencies, and Activities", ASIA CCS '25. [https://doi.org/10.1145/3708821.3733878]
+- Cross-chain data: Zenodo record 15354599 (Creative Commons Attribution). Citing the dataset paper: Yan et al., "An Empirical Study on Cross-chain Transactions: Costs, Inconsistencies, and Activities", ASIA CCS '25. [https://doi.org/10.1145/3708821.3733878]
 - OFAC list: US Treasury Office of Foreign Assets Control, via https://github.com/0xB10C/ofac-sanctioned-digital-currency-addresses
