@@ -8,6 +8,7 @@ columns:
   src_addr: fromAddress
   dst_addr: toAddress
   token: fromTokenAddress
+  dst_token: toTokenAddress
   amt_in: srcUSD
   amt_out: dstUSD
   t_dep: createTime
