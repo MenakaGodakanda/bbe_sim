@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "bbe_sim: replication package for Budget-Bounded Exposure (BBE)"
+version: "1.0.0"
+type: software
+authors:
+  - family-names: Godakanda
+    given-names: Menaka L.
+  - family-names: Cook
+    given-names: David M.
+repository-code: "https://github.com/MenakaGodakanda/bbe_sim"
+license: MIT
+# doi: add the Zenodo version DOI after the first release
