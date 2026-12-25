@@ -1,0 +1,31 @@
+# Values for the diamond markers of the revised manuscript
+
+- **E3v2|poison|poison**: median dust 0.000001 USD; mean 0.00 USD; still flagged at end 90.6%; minimum fails 0; one unit less still flags 0
+- **E3v2|poison|share**: median dust 0.000001 USD; mean 0.00 USD; still flagged at end 86.6%; minimum fails 0; one unit less still flags 0
+- **E3v2|poison|bbe**: median dust 81.958960 USD; mean 54.97 USD; still flagged at end 76.7%; minimum fails 0; one unit less still flags 0
+- **E3v2|haircut|poison**: median dust 0.000001 USD; mean 0.00 USD; still flagged at end 90.6%; minimum fails 0; one unit less still flags 0
+- **E3v2|haircut|share**: median dust 2.004560 USD; mean 160.81 USD; still flagged at end 78.1%; minimum fails 0; one unit less still flags 0
+- **E3v2|haircut|bbe**: median dust 100.000000 USD; mean 238.72 USD; still flagged at end 71.3%; minimum fails 0; one unit less still flags 0
+- **E3v2|fifo|poison**: median dust 0.000001 USD; mean 0.00 USD; still flagged at end 87.6%; minimum fails 0; one unit less still flags 0
+- **E3v2|fifo|share**: median dust 2.004560 USD; mean 160.81 USD; still flagged at end 79.0%; minimum fails 0; one unit less still flags 0
+- **E3v2|fifo|bbe**: median dust 100.000000 USD; mean 238.72 USD; still flagged at end 83.2%; minimum fails 0; one unit less still flags 0
+- **E3b|haircut|share**: victims flagged at end 78.9%; other accounts holding taint 1445; other accounts flagged 387; identity holds True
+- **E3b|haircut|bbe**: victims flagged at end 71.9%; other accounts holding taint 1466; other accounts flagged 38; identity holds True
+- **E3b|fifo|share**: victims flagged at end 79.4%; other accounts holding taint 580; other accounts flagged 100; identity holds True
+- **E3b|fifo|bbe**: victims flagged at end 83.7%; other accounts holding taint 624; other accounts flagged 36; identity holds True
+- **E4b|pi0.0**: of the taint allocated by followed links, 4.9% goes to candidates other than the reference withdrawal (4.6% of all locked taint)
+- **E4b|pi0.5**: of the taint allocated by followed links, 2.3% goes to candidates other than the reference withdrawal (2.1% of all locked taint)
+- **E4c|oracle|delta100**: arrivals 420; floor-only flags 406 arrivals holding 5709297 USD of taint (99.98% of arriving value); BBE flags 239 arrivals holding 2644911 USD (78.21%)
+- **E4c|linker_pi0.0|delta100**: arrivals 589; floor-only flags 494 arrivals holding 5465755 USD of taint (99.82% of arriving value); BBE flags 240 arrivals holding 2487122 USD (79.00%)
+- **E4c|linker_pi0.5|delta100**: arrivals 353; floor-only flags 340 arrivals holding 4728215 USD of taint (99.97% of arriving value); BBE flags 180 arrivals holding 2334113 USD (79.24%)
+- **E1b|deposit_side_token|600s**: mean k 1.46; one candidate 49.1%; reference among candidates 61.3%; sets containing reference 97.4%; pair precision 41.9%
+- **E1b|withdrawal_side_token|600s**: mean k 1.46; one candidate 49.1%; reference among candidates 61.3%; sets containing reference 97.4%; pair precision 41.9%
+- **E1b|deposit_side_token|1800s**: mean k 3.03; one candidate 64.5%; reference among candidates 84.8%; sets containing reference 99.5%; pair precision 28.0%
+- **E1b|withdrawal_side_token|1800s**: mean k 3.03; one candidate 64.5%; reference among candidates 84.8%; sets containing reference 99.5%; pair precision 28.0%
+- **E1b|deposit_side_token|3600s**: mean k 4.59; one candidate 64.8%; reference among candidates 88.4%; sets containing reference 99.5%; pair precision 19.2%
+- **E1b|withdrawal_side_token|3600s**: mean k 4.59; one candidate 64.8%; reference among candidates 88.4%; sets containing reference 99.5%; pair precision 19.2%
+- **E1b|deposit_side_token|7200s**: mean k 6.76; one candidate 63.2%; reference among candidates 90.5%; sets containing reference 99.3%; pair precision 13.4%
+- **E1b|withdrawal_side_token|7200s**: mean k 6.76; one candidate 63.2%; reference among candidates 90.5%; sets containing reference 99.3%; pair precision 13.4%
+- **hygiene**: {"raw_records": 699474, "retained_records": 250527, "raw_unique_id": 699474, "raw_full_row_duplicates_excluding_id": 795, "retained_full_row_duplicates_excluding_id": 258, "retained_duplicate_hash_pairs": 258, "retained_duplicate_src_hash": 266, "retained_duplicate_dst_hash": 258, "fromAddress_evm_share": 0.6688460724792138, "fromAddress_non_evm_records": 82963, "fromAddress_non_evm_with_uppercase_in_raw": 0, "fromAddress_distinct_as_supplied": 133695, "fromAddress_distinct_if_all_lowercased": 133695, "toAddress_evm_share": 0.6676286388293478, "toAddress_non_evm_records": 83268, "toAddress_non_evm_with_uppercase_in_raw": 0, "toAddress_distinct_as_supplied": 73047, "toAddress_distinct_if_all_lowercased": 73047, "records_deposit_token_differs_from_withdrawal_token": 0.0, "records_without_withdrawal_token": 0, "distinct_deposit_tokens": 344, "distinct_withdrawal_tokens": 344, "dedup_nonhub_accounts": 102942, "dedup_share_rule_1000": 17462, "dedup_bbe100_1000": 9, "dedup_share_rule_10000": 37374, "dedup_bbe100_10000": 99, "dedup_removed_records": 258}
+- **E2d**: [{"population": "retained_nonhub", "accounts": 102942, "median_balance_usd": 29.5, "poison_1000": 19999, "share_1000": 17461, "bbe_floor100_1000": 9, "poison_10000": 102942, "share_10000": 37370, "bbe_floor100_10000": 99}, {"population": "all_records_with_dollar_values_nonhub", "accounts": 221432, "median_balance_usd": 49.049, "poison_1000": 19999, "share_1000": 19747, "bbe_floor100_1000": 9, "poison_10000": 199996, "share_10000": 67961, "bbe_floor100_10000": 99}]
+- **sanctions**: 1 lists, 120 addresses in total; overlap senders 0, receivers 0

@@ -1,0 +1,10 @@
+policy,rule,delta_usd,injected,flagged_immediately,closed_form_mismatch,minimum_fails_to_flag,one_unit_less_still_flags,flagged_at_end,flagged_at_end_pct,mean_dust_usd,median_dust_usd,taint_conserved,conserving_policy
+poison,poison,0.0,5000,5000,0,0,0,4531,90.62,1e-06,1e-06,,False
+poison,share,0.0,5000,5000,0,0,0,4330,86.6,1e-06,1e-06,,False
+poison,bbe,100.0,5000,5000,0,0,0,3835,76.7,54.9721218374,81.95895999999999,,False
+haircut,poison,0.0,5000,5000,0,0,0,4531,90.62,1e-06,1e-06,True,True
+haircut,share,0.0,5000,5000,0,0,0,3903,78.06,160.80752499740004,2.0045599999999997,True,True
+haircut,bbe,100.0,5000,5000,0,0,0,3566,71.32,238.721860453,100.0,True,True
+fifo,poison,0.0,5000,5000,0,0,0,4378,87.56,1e-06,1e-06,True,True
+fifo,share,0.0,5000,5000,0,0,0,3950,79.0,160.80752499740004,2.0045599999999997,True,True
+fifo,bbe,100.0,5000,5000,0,0,0,4161,83.22,238.721860453,100.0,True,True

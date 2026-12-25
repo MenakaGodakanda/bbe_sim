@@ -1,0 +1,5 @@
+policy,rule,delta_usd,injected,flagged_at_end,flagged_at_end_pct,victims_already_tainted_at_first_receipt,dust_total_usd,taint_locked_in_deposits_usd,taint_delivered_usd,taint_pending_at_end_usd,other_accounts_holding_taint,other_accounts_flagged,taint_identity_holds
+haircut,share,0.0,5000,3943,78.86,58,804037.624987,160944.081692,160944.081692,0.0,1445,387,True
+haircut,bbe,100.0,5000,3595,71.9,58,1193609.302265,225963.174852,225963.174852,0.0,1466,38,True
+fifo,share,0.0,5000,3971,79.42,19,804037.624987,58645.344355,58645.344355,0.0,580,100,True
+fifo,bbe,100.0,5000,4185,83.7,19,1193609.302265,97027.886002,97027.886002,0.0,624,36,True
