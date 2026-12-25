@@ -279,7 +279,7 @@ Run them in this order. "Reads" and "Writes" are relative to the repository root
 | # | Script | What it does | Reads | Writes | Paper |
 |---|---|---|---|---|---|
 | 00 | `00_setup_env.sh` | Creates the virtual environment, installs packages, records versions | `requirements.txt` | `.venv/`, `outputs/env_report.txt` | reproducibility |
-| 04 | `04_run_verification.sh` | Runs the 17 synthetic tests | `tests/` | `outputs/verification_tests.txt` | Section 3.8 ("All 17 tests pass") |
+| 04 | `04_run_verification.sh` | Runs the synthetic tests (85 cases) | `tests/` | `outputs/verification_tests.txt` | Section 3.8 (all tests pass) |
 | 01 | `01_download_data.sh` | Downloads the Zenodo files and the OFAC list; checks md5 sums | the internet | `data/raw/*`, `outputs/download_integrity.txt` | Section 3.9 ("all files matched") |
 | 02 | `02_verify_and_inspect.py` | Prints schema, row counts, null rates | `data/raw/*.parquet` | `outputs/schema_report.txt` | Section 3.9 (fields and files) |
 | 03 | `03_build_ledger.py` | Maps the raw file to the standard integer ledger; filters invalid rows; reports what the filters removed | `data/raw`, `config.yaml` | `data/processed/ledger.parquet`, `outputs/ledger_build_report.txt`, `filter_*.csv` | Sections 3.9 and 4.1, Table S1 |
@@ -289,6 +289,9 @@ Run them in this order. "Reads" and "Writes" are relative to the repository root
 | 11 | `11_pairing_check.py` | Checks the transaction-hash pairing; writes all chain pairs | raw parquet, ledger | `pairing_check.csv`, `E6_chain_pairs_all.csv`, `E6_chain_pairs_top_by_value.csv` | Section 3.9 (pairing), Table 7 |
 | 06 | `06_make_figures.py` | Draws Figures 6 to 9 from E1, E2, E4 | `E1_*`, `E2_leverage.csv`, `E4_recall.csv` | `fig_ambiguity.png`, `fig_pi.png`, `fig_leverage.png`, `fig_recall.png` | Figures 6 to 9 |
 | 10 | `10_make_new_figures.py` | Draws Figures 13 and 14 | `E4_conservation.csv`, `R1_interaction_grid.csv` | `fig_taint_accounting.png`, `fig_interaction_grid.png` | Figures 13 and 14 |
+| 12 | `12_make_paper_figures.py` | Draws Figures 1 to 4, 10 and 11 | `E6_by_dst_chain.csv` | `fig_overview.png`, `fig_threat_model.png`, `fig_flag_regions.png`, `fig_linking_ambiguity.png`, `fig_per_chain.png`, `fig_case_study.png` | Figures 1 to 4, 10, 11 |
+| 13 | `13_make_diagram_figures.py` | Draws Figures 5 and 15 (no data needed) | | `fig_architecture.png`, `fig_tornado_cash.png` | Figures 5 and 15 |
+| 14 | `14_reviewer_analyses.py` | Analyses added after peer review: propagation-aware minimal dust (E3 v2), dust carried through linked withdrawals (E3b), misattribution (E4b), withdrawal-side token matching (E1b), data hygiene, floor-only baseline (E2c), sanctions lists | `ledger.parquet`, raw parquet, sanctions lists | `E3_replay_v2.csv`, `E3b_replay_linked.csv`, `E4b_misattribution.csv`, `E1b_linking_dsttoken.csv`, `E2c_floor_only.csv`, `R4_*` | Sections 3.9, 4.1, 4.4, 4.5, 4.9 (revised paper) |
 | 07 | `07_collect_outputs.sh` | Packs `outputs/` into `bbe_outputs.tar.gz` | `outputs/` | `bbe_outputs.tar.gz` | |
 
 ### What each experiment does in detail
@@ -342,6 +345,13 @@ Run them in this order. "Reads" and "Writes" are relative to the repository root
 | `R1_conservation.csv` | Accounting identity for seven replays | Paragraph R1 ("held in all seven replays") |
 | `R2_clustered_bootstrap.csv` | Cluster-bootstrap intervals | Paragraph R2 |
 | `R3_heterogeneous_cost.csv` | Bound with the minimum fee | Paragraph R3 |
+| `E3_replay_v2.csv` | Table 4 with the minimal dust recomputed per propagation rule | **Table 4** (revised) |
+| `E3b_replay_linked.csv` | Dust carried through linked withdrawals | Section 4.4 (E3b paragraph) |
+| `E4b_misattribution.csv` | Taint allocated to the reference and to other candidates | Section 4.5 |
+| `E1b_linking_dsttoken.csv` | Ambiguity with the withdrawal-side token; pair precision | Section 4.2 (revised) |
+| `E2c_floor_only.csv`, `E4c_floor_only_vs_bbe.csv` | Floor-only rule against BBE and the share rule (attacker counts; value held by flagged accounts) | **Table 4b**, Section 4.3 |
+| `E2d_selection.csv` | Leverage on all records with a dollar value (selection check) | Section 3.9, Appendix A |
+| `R4_data_hygiene.json`, `R4_onchain_sample.csv`, `R4_sanctions_lists.csv` | Duplicates, address case, tokens; sample for manual verification; sanctions lists | Section 3.9 and Appendix A |
 | `verification_tests.txt` | Test log | Section 3.8 |
 | `download_integrity.txt` | md5 results | Section 3.9 |
 | `schema_report.txt` | Raw schema | Section 3.9 |
@@ -352,7 +362,11 @@ Run them in this order. "Reads" and "Writes" are relative to the repository root
 
 | Figure | Content | How it is made |
 |---|---|---|
+| 1 Overview | Analytical and empirical parts of the study | Drawn diagram (`12_make_paper_figures.py`) |
+| 2 Threat model | Attacker, victims, defender, cost per victim | Drawn diagram (`12_make_paper_figures.py`) |
 | 3 Flag rules compared | Which victims each rule flags; attacker cost | Closed-form formulas (Equations 2 to 4) at θ = 10%, δ = 100, `c` = 0.05, plus the median balance 29.50 USD typed in |
+| 4 Link ambiguity | One deposit of 1,000 USD with 20 candidates | Arithmetic example (copying linker: 20,000; conserving linker: 50 each) |
+| 5 Architecture | Four-stage pipeline and the test suite | Drawn diagram (`13_make_diagram_figures.py`) |
 | 6, 7 | Ambiguity against window; recall against `π` | `E1_linking.csv`, `E1_pi_sweep.csv` |
 | 8 | Accounts flagged against the floor | `E2_leverage.csv` |
 | 9 | Visibility at arrival against the floor | `E4_recall.csv` |
@@ -361,6 +375,7 @@ Run them in this order. "Reads" and "Writes" are relative to the repository root
 | 12 | Leverage against `c` | `S1_cost_sweep.csv` |
 | 13 | Fate of locked taint | `E4_conservation.csv` |
 | 14 | Visibility grid | `R1_interaction_grid.csv` |
+| 15 | Tornado Cash record and link to evidence | Drawn from the public record cited in Section 4.10 |
 
 ---
 
