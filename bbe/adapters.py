@@ -15,6 +15,7 @@ GUESS = {
  "dst_chain": ["dst_chain","destination_chain","dst_blockchain","chain_dst","to_chain"],
  "fee": ["fee","fee_usd","bridge_fee"],
  "pair_id": ["pair_id","id","transfer_id","message_id"],
+ "dst_token": ["dst_token","to_token_address","totokenaddress","to_token","dst_token_address"],
 }
 
 def _find(cols, names):
@@ -29,6 +30,17 @@ def resolve(cols, cfg):
     for k, names in GUESS.items():
         m[k] = cfg.get(k) or _find(cols, names)
     return m
+
+_EVM = re.compile(r"^0x[0-9a-fA-F]{40}$")
+
+
+def norm_address(s: pd.Series) -> pd.Series:
+    """Lower-case EVM addresses only (hex, case-insensitive; the case is a checksum).
+    Addresses of other chains (base58 on Solana, hex-with-different-length on Aptos/Sui) are
+    case-sensitive and are kept exactly as the dataset supplies them."""
+    s = s.astype(str)
+    return s.where(~s.str.match(_EVM), s.str.lower())
+
 
 def _ts(s):
     if pd.api.types.is_datetime64_any_dtype(s):
@@ -46,9 +58,11 @@ def _build_all(df, cfg, bridge):
     if missing:
         raise SystemExit(f"Cannot map columns {missing}. Fill 'columns:' in config.yaml using outputs/schema_report.txt")
     L = pd.DataFrame()
-    L["src_addr"] = df[m["src_addr"]].astype(str).str.lower()
-    L["dst_addr"] = df[m["dst_addr"]].astype(str).str.lower()
-    L["token"] = df[m["token"]].astype(str) if m["token"] else "NA"
+    L["src_addr"] = norm_address(df[m["src_addr"]])
+    L["dst_addr"] = norm_address(df[m["dst_addr"]])
+    L["token"] = norm_address(df[m["token"]]) if m["token"] else "NA"      # token on the deposit (source) side
+    # token as observed on the withdrawal (destination) side; independent of the paired deposit
+    L["dst_token"] = norm_address(df[m["dst_token"]]) if m.get("dst_token") else L["token"]
     scale = 10 ** (cfg.get("decimals") or 0)
     def amt(c):
         v = pd.to_numeric(df[c], errors="coerce") / scale
