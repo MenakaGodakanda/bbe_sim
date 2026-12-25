@@ -25,3 +25,19 @@ def greedy_leverage(balances, budget, rule, cost_per_transfer=0, **kw):
         spent += c
         n += 1
     return n, spent
+
+
+def min_dust_prop(prop, rule, B, delta=0, p=1, q=10, unit=1):
+    """Smallest single dust (micro-USD) that flags a CLEAN victim with balance B, when taint moves
+    by propagation rule `prop`. Under haircut and FIFO the victim receives exactly d tainted units
+    (Equation 3 of the paper). Under poison propagation the whole balance becomes tainted, so the
+    tainted share is 100% and only the floor can bind: T = B + d >= delta."""
+    if prop in ("haircut", "fifo"):
+        return min_dust(rule, B, delta=delta, p=p, q=q, unit=unit)
+    if prop == "poison":
+        if rule in ("poison", "share"):
+            return unit
+        if rule == "bbe":
+            return max(unit, delta - B)
+        raise ValueError(rule)
+    raise ValueError(prop)
