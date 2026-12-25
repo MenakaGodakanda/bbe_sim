@@ -25,7 +25,8 @@ def seeded_replay(ev, src, dst, ain, aout, seeds, cands=None, pi=None, check=Tru
     arrivals: list of (tainted_amount, taint_after, balance_after) per tainted arrival."""
     L = Ledger("fifo")
     pend, arrivals = {}, []
-    acc = dict(seeded=0, locked_taint=0, not_followed=0, remainder=0, capped=0, leftover=0, delivered=0)
+    acc = dict(seeded=0, locked_taint=0, not_followed=0, remainder=0, capped=0, leftover=0, delivered=0,
+               alloc_ref=0, alloc_other=0)   # allocated to the reference withdrawal / to other candidates (not in the identity)
     for t, kind, i in ev:
         if kind == 0:
             a, x = src[i], ain[i]
@@ -42,6 +43,9 @@ def seeded_replay(ev, src, dst, ain, aout, seeds, cands=None, pi=None, check=Tru
                     if k >= 1 and 1.0 / k >= pi:
                         sh = m // k
                         acc["remainder"] += m - sh * k
+                        r_ = 1 if i in c else 0
+                        acc["alloc_ref"] += sh * r_
+                        acc["alloc_other"] += sh * (k - r_)
                         for j in c:
                             pend[j] = pend.get(j, 0) + sh
                     else:
@@ -64,4 +68,3 @@ def seeded_replay(ev, src, dst, ain, aout, seeds, cands=None, pi=None, check=Tru
         assert acc["delivered"] <= acc["locked_taint"], "delivered more taint than was locked"
         assert L.total_taint() == acc["seeded"] - acc["locked_taint"] + acc["delivered"], "system taint identity"
     return arrivals, acc, L
-
